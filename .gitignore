@@ -11,3 +11,9 @@ phylogeny/
 *.tbi
 slurm-*.out
 slurm-*.err
+
+# Mac and RStudio clutter
+.DS_Store
+.Rhistory
+.RData
+.Rproj.user/

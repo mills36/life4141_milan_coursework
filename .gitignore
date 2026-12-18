@@ -1,0 +1,13 @@
+# Big data and outputs: never uploaded to GitHub
+trimmed/
+bam/
+vcf/
+phylogeny/
+*.fq.gz
+*.bam
+*.bai
+*.vcf.gz
+*.csi
+*.tbi
+slurm-*.out
+slurm-*.err

@@ -1,29 +1,36 @@
 #!/bin/bash
 
-# script to filter your VCF file
+# script to filter your VCF file (95% run)
 
 #SBATCH --partition=defq
 #SBATCH --nodes=1
 #SBATCH --cpus-per-task=1
 #SBATCH --job-name=filter_vcf
-#SBATCH --mem=1g
-#SBATCH --time=1:00:00
-#SBATCH --mail-user=YOUR.NAME@nottingham.ac.uk
+#SBATCH --mem=4g
+#SBATCH --time=4:00:00
+#SBATCH --mail-user=mbxmk5@nottingham.ac.uk
 #SBATCH --mail-type=all
 
 # load software
 module load bcftools-uoneasy/1.18-GCC-13.2.0
 module load vcftools-uoneasy/0.1.16-GCC-12.3.0
 
+# Stop the script straight away if any command fails, a variable is unset, or any part of a pipe fails
+set -euo pipefail
+
+#settings changed for each run (run 1: 0.70/70; run 2: 0.90/90; run 3: 1.0/100; run 4: 0.95/95)
+# Missing data - is inverted: 0.95 means a genotype call must be present in at least 95% of individuals (43 of 45 fish)   # CHANGED: comment corrected (was "70 individuals"); run 4 = 95%
+# Run 4 tests whether the supplied stick.100b.vcf.gz (max 2 of 45 fish missing per site) matches a 95% threshold          # ADDED
+MISS=0.95
+LABEL=95
+
 # set the path to and name of the input and output files
-# remember to replace XXX to the path to wherever you wrote 
-VCF_IN=XXX/vcf/stick.vcf.gz
-VCF_OUT1=XXX/vcf/stick.70.vcf.gz
-VCF_OUT2=XXX/vcf/stick.70b.vcf.gz
+VCF_IN=/gpfs01/home/mbxmk5/life4141_milan_coursework/vcf/stick.vcf.gz
+VCF_OUT1=/gpfs01/home/mbxmk5/life4141_milan_coursework/vcf/stick.${LABEL}.vcf.gz
+VCF_OUT2=/gpfs01/home/mbxmk5/life4141_milan_coursework/vcf/stick.${LABEL}b.vcf.gz
 
 # set filters that we will apply to the VCF
 MAF=0.05 # Minor allele frequency
-MISS=0.70 # Missing data - is inverted, means that genotype call present 70 individuals
 QUAL=30 # Quality filter
 MIN_DEPTH=1 # Only retain positions that are above a minimum depth of coverage
 MAX_DEPTH=50 # Only retain positions that are below a maximum depth of coverage
@@ -40,7 +47,9 @@ vcftools \
 --minDP $MIN_DEPTH \
 --maxDP $MAX_DEPTH \
 --recode \
+--out /gpfs01/home/mbxmk5/life4141_milan_coursework/vcf/stick.${LABEL} \
 --stdout | bgzip -c > $VCF_OUT1
+#added --out, so each run writes its own vcftools log (stick.95.log etc.) instead of overwriting out.log
 
 # Index the output VCF
 bcftools index $VCF_OUT1
@@ -57,3 +66,6 @@ bcftools index $VCF_OUT2
 
 # Count the number of SNPs in the filtered VCF
 bcftools view -H $VCF_OUT2 | wc -l > $VCF_OUT2.SNPS.txt
+
+echo "Threshold ${LABEL}%: $(cat $VCF_OUT2.SNPS.txt) SNPs kept"
+echo "Finished filtering at ${LABEL}% threshold"

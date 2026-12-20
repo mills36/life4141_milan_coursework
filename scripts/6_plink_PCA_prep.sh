@@ -6,43 +6,47 @@
 #SBATCH --nodes=1
 #SBATCH --cpus-per-task=1
 #SBATCH --job-name=pcaprep
-#SBATCH --mem=1g
+#SBATCH --mem=4g
 #SBATCH --time=00:30:00
-#SBATCH --mail-user=YOUR.NAME@nottingham.ac.uk
+#SBATCH --mail-user=mbxmk5@nottingham.ac.uk
 #SBATCH --mail-type=all
 
 # load software
 module load plink-uoneasy/2.00a3.7-foss-2023a
 
+# Stop the script straight away if any command or any part of a pipe fails
+set -euo pipefail  
+
 # An assumption of PCA is that the data is independent, this is not the case for genomic data
 # The first step is to prune variants that are in linkage
 # This will make series of new files so best to make a new directory and run within that
-# set the path to where you want this directory to be saved by changing XXX
-mkdir -p XXX/plink
+mkdir -p /gpfs01/home/mbxmk5/life4141_milan_coursework/plink 
 
 # move to the directory you created
-cd XXX/plink
+cd /gpfs01/home/mbxmk5/life4141_milan_coursework/plink
 
-# Set the vcf to use - start with the most filtered, smallest file
-# You can also try this with the unfiltered vcf and see what difference the filtering made
-# NOTE: you will need to replace XXX with the path to wherever you wrote your VCF file to in step 5
-VCF=XXX/vcf/stick.70b.vcf.gz
+# Set the vcf to use
+# core dataset: SNPs genotyped in at least 95% of fish (509,123 SNPs; identical to the course-supplied "stick.100b")
+VCF=/gpfs01/home/mbxmk5/life4141_milan_coursework/vcf/stick.95b.vcf.gz
+
+#naming the outputs after the input file (stick.95b)
+PREFIX=$(basename ${VCF%.vcf.gz})
 
 # Perform linkage pruning - i.e. identify prune sites
 # Like many softwares plink was developed for use on human genomes, so we have to edit the expectation
 # --double-id duplicates the ID of samples, plink typically expects pedigree data, not necessary for us
 # --allow-extra-chr plink expects human chromosomes!
 # --set-missing-var-ids - so plink does not look for annotated ID names for SNPs
-# --indep-pairwise set a window of 50kb and 10 bp window, set r-squared threshold - prune any that show a threshold greater than 0.1
+# --indep-pairwise 50 10 0.1: window of 50 SNPs, moved along 10 SNPs at a time; in each window, one SNP of any pair with r-squared > 0.1 is removed
 
-# Identify sites to prune 
+# Identify sites to prune
 plink \
 --vcf $VCF \
 --double-id \
 --allow-extra-chr \
 --set-missing-var-ids @:# \
 --indep-pairwise 50 10 0.1 \
---out stick
+--out $PREFIX
 
 # Prune and create PCA
 # --extract only use those positions for pca
@@ -51,7 +55,13 @@ plink \
 --double-id \
 --allow-extra-chr \
 --set-missing-var-ids @:# \
---extract stick.prune.in \
+--extract $PREFIX.prune.in \
 --make-bed \
 --pca \
---out stick
+--out $PREFIX
+
+#to show how many SNPs were kept and removed by pruning
+echo "SNPs kept after LD pruning: $(wc -l < $PREFIX.prune.in)"
+echo "SNPs removed by LD pruning: $(wc -l < $PREFIX.prune.out)"
+
+echo "Finished PCA for $PREFIX"

@@ -6,8 +6,8 @@
 #SBATCH --nodes=1
 #SBATCH --job-name=fst_scan
 #SBATCH --cpus-per-task=1
-#SBATCH --mem=1G
-#SBATCH --time=00:15:00
+#SBATCH --mem=4G
+#SBATCH --time=01:00:00
 # CHANGED: my email
 #SBATCH --mail-user=mbxmk5@nottingham.ac.uk
 #SBATCH --mail-type=all

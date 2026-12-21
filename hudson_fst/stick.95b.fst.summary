@@ -1,0 +1,7 @@
+#POP1	POP2	HUDSON_FST
+cist	obse	0.084954
+cist	obsm	0.055679
+cist	scad	0.0851851
+obse	obsm	0.0757335
+obse	scad	0.15505
+obsm	scad	0.141347

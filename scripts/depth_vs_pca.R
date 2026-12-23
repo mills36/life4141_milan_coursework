@@ -40,7 +40,7 @@ pca$spp[grep("Obsm", pca$ind)] <- "obsm"
 pca$spp[grep("Scad", pca$ind)] <- "scad"
 
 ########################
-# 3. Join the two tables by fish name
+# 3. Join the two tables by fish name.
 both <- merge(pca, qc, by = "ind")
 nrow(both)        # should be 45; if smaller, some names did not match
 

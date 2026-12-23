@@ -1,0 +1,12 @@
+/gpfs01/home/mbxmk5/life4141_milan_coursework/fst_scan/stick.95b_obse_cist.log:Weir and Cockerham mean Fst estimate: 0.068685
+/gpfs01/home/mbxmk5/life4141_milan_coursework/fst_scan/stick.95b_obse_cist.log:Weir and Cockerham weighted Fst estimate: 0.090591
+/gpfs01/home/mbxmk5/life4141_milan_coursework/fst_scan/stick.95b_obse_obsm.log:Weir and Cockerham mean Fst estimate: 0.064961
+/gpfs01/home/mbxmk5/life4141_milan_coursework/fst_scan/stick.95b_obse_obsm.log:Weir and Cockerham weighted Fst estimate: 0.08192
+/gpfs01/home/mbxmk5/life4141_milan_coursework/fst_scan/stick.95b_obse_scad.log:Weir and Cockerham mean Fst estimate: 0.12295
+/gpfs01/home/mbxmk5/life4141_milan_coursework/fst_scan/stick.95b_obse_scad.log:Weir and Cockerham weighted Fst estimate: 0.16285
+/gpfs01/home/mbxmk5/life4141_milan_coursework/fst_scan/stick.95b_obsm_cist.log:Weir and Cockerham mean Fst estimate: 0.045297
+/gpfs01/home/mbxmk5/life4141_milan_coursework/fst_scan/stick.95b_obsm_cist.log:Weir and Cockerham weighted Fst estimate: 0.059469
+/gpfs01/home/mbxmk5/life4141_milan_coursework/fst_scan/stick.95b_obsm_scad.log:Weir and Cockerham mean Fst estimate: 0.10991
+/gpfs01/home/mbxmk5/life4141_milan_coursework/fst_scan/stick.95b_obsm_scad.log:Weir and Cockerham weighted Fst estimate: 0.14786
+/gpfs01/home/mbxmk5/life4141_milan_coursework/fst_scan/stick.95b_scad_cist.log:Weir and Cockerham mean Fst estimate: 0.06419
+/gpfs01/home/mbxmk5/life4141_milan_coursework/fst_scan/stick.95b_scad_cist.log:Weir and Cockerham weighted Fst estimate: 0.091228

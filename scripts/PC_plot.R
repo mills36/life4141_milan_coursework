@@ -7,7 +7,7 @@
 rm(list=ls())
 
 # set the directory you want to work in
-# Ensure you have moved the plink output from HPC to working directory
+# Ensure you have moved the plink output from HPC to working directory.
 setwd("~/Documents/life4141_milan_coursework") 
 
 # Load tidyverse package - collection of packages designed for data science

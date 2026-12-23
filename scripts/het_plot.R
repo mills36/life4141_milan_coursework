@@ -8,7 +8,7 @@ rm(list = ls())
 #install.packages("tidyverse")
 library(tidyverse)
 
-#the working directory and file path
+#the working directory and file path.
 setwd("~/Documents/life4141_milan_coursework")
 het_path <- "results/heterozygosity/stick.95b.het"
 
